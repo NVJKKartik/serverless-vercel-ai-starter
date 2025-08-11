@@ -1,0 +1,29 @@
+{
+  "name": "serverless-demo",
+  "version": "1.0.0",
+  "description": "Serverless lambda with Vercel AI function",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "dev": "serverless offline start --noAuth",
+    "deploy::dev": "DOTENV_CONFIG_PATH=.env npx serverless deploy --stage dev --verbose",
+    "invoke:local": "node dist/local.js"
+  },
+  "dependencies": {
+    "ai": "^4.0.0",
+    "@ai-sdk/openai": "^1.0.0"
+  },
+  "devDependencies": {
+    "@serverless/typescript": "^3.0.0",
+    "@types/aws-lambda": "^8.10.119",
+    "@types/node": "^20.0.0",
+    "serverless": "^3.38.0",
+    "serverless-offline": "^13.0.0",
+    "serverless-dotenv-plugin": "^6.0.0",
+    "typescript": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
